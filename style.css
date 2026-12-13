@@ -70,14 +70,15 @@ a {
   color: var(--accent);
 }
 
+
 .menu-toggle {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
   color: inherit;
   border: 0;
   background: none;
-  font: 500 0.7rem var(--mono);
+  font: 500 0.85rem var(--mono);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
@@ -85,16 +86,17 @@ a {
 
 .menu-icon {
   display: grid;
-  gap: 6px;
-  width: 22px;
+  gap: 8px;
+  width: 30px;
 }
 
 .menu-icon i {
   display: block;
-  height: 1px;
+  height: 2px;
   background: currentColor;
   transition: transform 0.2s;
 }
+
 
 .menu-toggle[aria-expanded="true"] .menu-icon i:first-child {
   transform: translateY(3.5px) rotate(45deg);
