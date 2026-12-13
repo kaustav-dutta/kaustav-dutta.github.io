@@ -280,11 +280,16 @@ a {
 }
 
 .hero h1 {
+  display: inline-block;
   margin: 0;
-  font-size: clamp(4.6rem, 11vw, 9.8rem);
-  line-height: 0.82;
-  letter-spacing: -0.085em;
+  padding: 0.45em 0.55em;
+  border-top: 2px solid rgba(255, 255, 255, 0.8);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+  font-size: clamp(3.5rem, 8vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.08em;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .hero-summary {
