@@ -292,6 +292,14 @@ a {
   white-space: nowrap;
 }
 
+.hero-role {
+  max-width: 850px;
+  margin: 2rem auto 0;
+  color: #c1cbca;
+  font-size: clamp(0.9rem, 1.5vw, 1.15rem);
+  line-height: 1.5;
+}
+
 .hero-summary {
   margin: 2.2rem 0 0;
   color: #c1cbca;
