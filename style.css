@@ -78,7 +78,7 @@ a {
   color: inherit;
   border: 0;
   background: none;
-  font: 500 0.85rem var(--mono);
+  font: 500 1rem var(--mono);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
@@ -87,7 +87,7 @@ a {
 .menu-icon {
   display: grid;
   gap: 8px;
-  width: 30px;
+  width: 36px;
 }
 
 .menu-icon i {
@@ -285,7 +285,7 @@ a {
   padding: 0.45em 0.55em;
   border-top: 2px solid rgba(255, 255, 255, 0.8);
   border-bottom: 2px solid rgba(255, 255, 255, 0.8);
-  font-size: clamp(3.5rem, 8vw, 8rem);
+  font-size: clamp(3rem, 7vw, 7rem);
   line-height: 0.9;
   letter-spacing: -0.08em;
   font-weight: 600;
@@ -296,7 +296,7 @@ a {
   max-width: 850px;
   margin: 2rem auto 0;
   color: #c1cbca;
-  font-size: clamp(0.9rem, 1.5vw, 1.15rem);
+  font-size: clamp(1.05rem, 1.9vw, 1.45rem);
   line-height: 1.5;
 }
 
@@ -982,7 +982,7 @@ a {
   }
 
   .hero h1 {
-    font-size: clamp(4.8rem, 17vw, 7.5rem);
+    font-size: clamp(4rem, 15vw, 6.5rem);
   }
 
   .hero-footer {
