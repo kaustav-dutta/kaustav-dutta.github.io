@@ -436,6 +436,17 @@ a {
   text-transform: uppercase;
 }
 
+.intro .text-link {
+  color: #1e7a46;
+  border-bottom-color: #1e7a46;
+  font-size: 0.9rem;
+}
+
+.intro .text-link span {
+  color: #1e7a46;
+  font-size: 1.2rem;
+}
+
 .text-link span {
   color: #48998d;
   font-size: 1rem;
