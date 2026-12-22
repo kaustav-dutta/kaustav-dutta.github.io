@@ -362,7 +362,7 @@ a {
 .intro {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 2fr 0.8fr;
+  grid-template-columns: 1fr 2fr;
   gap: 2rem;
   padding-top: 9rem;
   padding-bottom: 9rem;
@@ -406,7 +406,17 @@ a {
 }
 
 .intro .body-copy {
-  margin: 1.8rem 0 1.6rem;
+  max-width: 640px;
+  margin: 0 0 1.6rem;
+}
+
+.inline-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inline-link:hover {
+  color: #48998d;
 }
 
 .text-link {
