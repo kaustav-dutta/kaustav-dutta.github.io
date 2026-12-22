@@ -407,18 +407,20 @@ a {
 
 .intro .body-copy {
   max-width: 640px;
-  font-size: 1.15rem;
+  font-size: 1.3rem;
   font-weight: 500;
+  color: #000;
   margin: 0 0 1.6rem;
 }
 
 .inline-link {
+  color: #0b57d0;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .inline-link:hover {
-  color: #48998d;
+  color: #083b91;
 }
 
 .text-link {
