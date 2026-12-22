@@ -485,6 +485,19 @@ a {
   padding-bottom: 7rem;
 }
 
+.echo-figure {
+  grid-column: 1 / -1;
+  margin: 1rem 0 0;
+  padding: 1rem;
+  background: #fff;
+}
+
+.echo-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .work-section {
   padding: 7rem 0 4rem;
   background: #e9e9e2;
