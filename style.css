@@ -362,8 +362,9 @@ a {
 .intro {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 1fr 3fr;
   gap: 2rem;
+  width: min(1400px, 90%);
   padding-top: 9rem;
   padding-bottom: 9rem;
 }
@@ -406,7 +407,7 @@ a {
 }
 
 .intro .body-copy {
-  max-width: 640px;
+  max-width: none;
   font-size: 1.3rem;
   font-weight: 500;
   color: #000;
@@ -486,7 +487,6 @@ a {
 }
 
 .echo-figure {
-  max-width: 640px;
   margin: 0;
   padding: 0.5rem;
   background: #fff;
@@ -496,6 +496,13 @@ a {
   display: block;
   width: 100%;
   height: auto;
+}
+
+@media (min-width: 761px) {
+  .intro .body-copy {
+    text-align: justify;
+    hyphens: auto;
+  }
 }
 
 .work-section {
