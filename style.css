@@ -1226,3 +1226,71 @@ a {
 .about-band .intro + .intro {
   padding-top: 0;
 }
+
+.contact-section {
+  padding: 5rem 7vw;
+}
+
+.contact-inner {
+  display: block;
+  padding-bottom: 0;
+  text-align: center;
+}
+
+.contact-inner h2 {
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+}
+
+.contact-inner .contact-note {
+  margin: 1.4rem 0 2.4rem;
+  font-size: 1.2rem;
+}
+
+.contact-inner .social-links {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.contact-inner .social-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0;
+  border: 0;
+  color: var(--white);
+  font: 400 1rem var(--mono);
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-inner .social-links a:hover span {
+  text-decoration: underline;
+}
+
+.contact-inner .social-links i {
+  flex: 0 0 1.6rem;
+  color: var(--accent);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.contact-inner .social-links a,
+.contact-inner .social-links a span {
+  letter-spacing: 0;
+}
+
+.contact-inner .social-links a span {
+  color: inherit;
+  font-size: inherit;
+}
+
+@media (max-width: 520px) {
+  .contact-inner .social-links a {
+    font-size: 0.75rem;
+  }
+}

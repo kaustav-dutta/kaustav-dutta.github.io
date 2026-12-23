@@ -1,6 +1,5 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
-const yearLabel = document.querySelector("#year");
 const menuClose = document.querySelector(".menu-close");
 
 const setMenu = (open) => {
@@ -31,8 +30,6 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") setMenu(false);
 });
 
-yearLabel.textContent = new Date().getFullYear();
-
 const heroTitle = document.querySelector("#hero-title");
 const homeTitle = heroTitle.textContent;
 const researchHashes = ["#research", "#instrumentation"];
@@ -51,11 +48,6 @@ const showView = () => {
     jumpTo(target ? target.getBoundingClientRect().top + window.scrollY : 0);
   });
 };
-
-document.querySelector('.site-footer a[href="#top"]:last-child').addEventListener("click", (event) => {
-  event.preventDefault();
-  window.scrollTo({ top: 0 });
-});
 
 window.addEventListener("hashchange", showView);
 window.addEventListener("load", showView);
