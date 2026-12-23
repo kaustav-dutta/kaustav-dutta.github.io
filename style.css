@@ -486,6 +486,11 @@ a {
   padding-bottom: 7rem;
 }
 
+.intro h2.long-title {
+  font-size: 2.4rem;
+  line-height: 1.15;
+}
+
 .echo-figure {
   margin: 0;
   padding: 0.5rem;
