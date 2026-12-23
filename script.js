@@ -47,7 +47,7 @@ const showView = () => {
   document.body.classList.toggle("home-view", !isResearch);
   heroTitle.textContent = isResearch ? "Research" : homeTitle;
   requestAnimationFrame(() => {
-    const target = hash === "#about" ? document.querySelector(hash) : null;
+    const target = ["#about", "#outreach"].includes(hash) ? document.querySelector(hash) : null;
     jumpTo(target ? target.getBoundingClientRect().top + window.scrollY : 0);
   });
 };
