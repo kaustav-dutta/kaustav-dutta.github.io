@@ -1222,3 +1222,7 @@ a {
 .research-view .round-link {
   display: none;
 }
+
+.about-band .intro + .intro {
+  padding-top: 0;
+}
