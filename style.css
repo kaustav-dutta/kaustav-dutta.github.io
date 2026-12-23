@@ -1312,3 +1312,62 @@ a {
 .to-top:hover {
   background: rgba(154, 216, 203, 0.14);
 }
+
+.edu-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #000;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.edu-table th,
+.edu-table td {
+  padding: 1.1rem 1rem 1.1rem 0;
+  border-bottom: 1px solid rgba(23, 35, 45, 0.2);
+  vertical-align: top;
+}
+
+.edu-table th {
+  border-bottom-width: 2px;
+  font-weight: 600;
+}
+
+.edu-table td:first-child {
+  width: 34%;
+  font-weight: 600;
+}
+
+.edu-table td:nth-child(2) {
+  width: 20%;
+}
+
+@media (max-width: 760px) {
+  .edu-table thead {
+    display: none;
+  }
+
+  .edu-table,
+  .edu-table tbody,
+  .edu-table tr,
+  .edu-table td {
+    display: block;
+  }
+
+  .edu-table tr {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(23, 35, 45, 0.2);
+  }
+
+  .edu-table td {
+    width: auto;
+    padding: 0.2rem 0;
+    border: 0;
+  }
+
+  .edu-table td:first-child,
+  .edu-table td:nth-child(2) {
+    width: auto;
+  }
+}
