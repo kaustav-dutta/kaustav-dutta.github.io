@@ -32,3 +32,31 @@ document.addEventListener("keydown", (event) => {
 });
 
 yearLabel.textContent = new Date().getFullYear();
+
+const heroTitle = document.querySelector("#hero-title");
+const homeTitle = heroTitle.textContent;
+const researchHashes = ["#research", "#instrumentation"];
+
+const jumpTo = (top) => window.scrollTo({ top, behavior: "instant" });
+
+const showView = () => {
+  const { hash } = window.location;
+  if (hash === "#main") return;
+  const isResearch = researchHashes.includes(hash);
+  document.body.classList.toggle("research-view", isResearch);
+  document.body.classList.toggle("home-view", !isResearch);
+  heroTitle.textContent = isResearch ? "Research" : homeTitle;
+  requestAnimationFrame(() => {
+    const target = hash === "#about" ? document.querySelector(hash) : null;
+    jumpTo(target ? target.getBoundingClientRect().top + window.scrollY : 0);
+  });
+};
+
+document.querySelector('.site-footer a[href="#top"]:last-child').addEventListener("click", (event) => {
+  event.preventDefault();
+  window.scrollTo({ top: 0 });
+});
+
+window.addEventListener("hashchange", showView);
+window.addEventListener("load", showView);
+showView();

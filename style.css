@@ -1202,3 +1202,23 @@ a {
     font-size: 0.49rem;
   }
 }
+
+.home-view .work-section,
+.research-view .about-band {
+  display: none;
+}
+
+.research-view .hero {
+  height: 45svh;
+  min-height: 340px;
+  max-height: 520px;
+}
+
+.research-view .hero-content {
+  margin-top: 0;
+}
+
+.research-view .hero-role,
+.research-view .round-link {
+  display: none;
+}
