@@ -1296,3 +1296,19 @@ a {
     font-size: 0.75rem;
   }
 }
+
+.to-top {
+  display: block;
+  margin: 3rem auto 0;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  background: none;
+  color: var(--white);
+  font: 500 1rem var(--mono);
+  cursor: pointer;
+}
+
+.to-top:hover {
+  background: rgba(154, 216, 203, 0.14);
+}
