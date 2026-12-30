@@ -1683,6 +1683,10 @@ body:not(.teaching-view) .teaching-band,
   background: #f8f1e4;
 }
 
+.lc-band {
+  background: #d8e5e3;
+}
+
 .echo-figure {
   padding: 0;
   background: none;
