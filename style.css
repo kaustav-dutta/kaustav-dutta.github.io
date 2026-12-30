@@ -1692,3 +1692,26 @@ body:not(.teaching-view) .teaching-band,
   font-size: 1.05rem;
   line-height: 1.6;
 }
+
+.figure-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.figure-row .echo-figure {
+  margin: 0;
+}
+
+.echo-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .figure-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
