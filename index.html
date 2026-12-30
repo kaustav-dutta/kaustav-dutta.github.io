@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.6/css/academicons.min.css">
-  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="style.css?v=32">
   <script src="script.js?v=17" defer></script>
 </head>
 <body>
@@ -175,6 +175,10 @@
           <p class="body-copy"><a class="inline-link" href="https://www.project8.org/" target="_blank" rel="noreferrer">Project 8</a> aims to measure the neutrino mass using the cyclotron radiation emitted by electrons from tritium beta decay. In the recorded signal, each electron shows up as a track in a frequency–time spectrogram, which jumps whenever the electron scatters off a gas atom. In 2020, as a PRISMA+ summer intern at JGU Mainz, supervised by Prof. Sebastian Böser and Florian Thomas, I worked on finding and reconstructing these tracks.</p>
           <p class="body-copy">I developed a Local Hough Transformation, which slides a small window across the spectrogram and looks for bright pixels lining up through its centre. I optimised its parameters on simple simulated spectrograms, and improved the slope estimate by weighting a line of best fit with the pixel intensities.</p>
           <p class="body-copy">To test it under more realistic conditions, I used two Project 8 tools. LOCUST is the official simulation framework: it models the experimental setup and produces spectrograms in which the true tracks are known. <a class="inline-link" href="https://github.com/project8/katydid" target="_blank" rel="noreferrer">KATYDID</a> is the official analysis software, which detects and analyses tracks. Comparing both methods on LOCUST data showed that KATYDID performs considerably better, in detection and in runtime, particularly for short and faint tracks.</p>
+          <figure class="echo-figure">
+            <a href="hough_transform_comparison.png" target="_blank" rel="noreferrer"><img src="hough_transform_comparison.png" width="2073" height="758" alt="Histograms comparing the start frequency and start time errors of KATYDID and the Local Hough Transformation" loading="lazy"></a>
+            <figcaption>Fig: How closely KATYDID (blue) and my Local Hough Transformation (orange) recover where tracks begin, for 20 spectrograms with a signal-to-noise ratio (SNR) of 10. LOCUST, the simulation framework, provides the true start of each track, and KATYDID is the standard Project 8 analysis software used as the benchmark. The panels show the absolute difference between the true and predicted start frequency (left) and start time (right), so entries further to the left are more accurate. In this example, the two methods perform similarly on start frequency.</figcaption>
+          </figure>
         </div>
       </div>
       </div>
