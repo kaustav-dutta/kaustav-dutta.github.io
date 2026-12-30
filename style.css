@@ -1397,3 +1397,11 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.contact-title {
+  margin: 0 0 2rem;
+  color: var(--accent);
+  font: 500 1.1rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

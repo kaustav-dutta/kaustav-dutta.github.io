@@ -39,6 +39,11 @@ const jumpTo = (top) => window.scrollTo({ top, behavior: "instant" });
 const showView = () => {
   const { hash } = window.location;
   if (hash === "#main") return;
+  if (hash === "#contact") {
+    if (!document.body.className) document.body.classList.add("home-view");
+    requestAnimationFrame(() => document.querySelector(hash).scrollIntoView({ behavior: "instant" }));
+    return;
+  }
   const isResearch = researchHashes.includes(hash);
   const isEducation = hash === "#education";
   document.body.classList.toggle("research-view", isResearch);
