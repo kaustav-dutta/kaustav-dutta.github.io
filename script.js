@@ -51,9 +51,11 @@ const showView = () => {
   document.body.classList.toggle("cv-view", isCv);
   const isPublications = hash === "#publications";
   document.body.classList.toggle("publications-view", isPublications);
+  const isTravel = hash === "#travel";
+  document.body.classList.toggle("travel-view", isTravel);
   document.body.classList.toggle("education-view", isEducation);
-  document.body.classList.toggle("home-view", !isResearch && !isEducation && !isCv && !isPublications);
-  heroTitle.textContent = isResearch ? "Research" : isEducation ? "Education" : isCv ? "CV" : isPublications ? "Publications" : homeTitle;
+  document.body.classList.toggle("home-view", !isResearch && !isEducation && !isCv && !isPublications && !isTravel);
+  heroTitle.textContent = isResearch ? "Research" : isEducation ? "Education" : isCv ? "CV" : isPublications ? "Publications" : isTravel ? "Travel blog" : homeTitle;
   requestAnimationFrame(() => {
     const target = ["#about", "#outreach"].includes(hash) ? document.querySelector(hash) : null;
     jumpTo(target ? target.getBoundingClientRect().top + window.scrollY : 0);
