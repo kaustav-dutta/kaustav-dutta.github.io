@@ -1216,7 +1216,8 @@ a {
 .education-view .hero,
 .cv-view .hero,
 .publications-view .hero,
-.travel-view .hero {
+.travel-view .hero,
+.teaching-view .hero {
   height: 45svh;
   min-height: 340px;
   max-height: 520px;
@@ -1226,7 +1227,8 @@ a {
 .education-view .hero-content,
 .cv-view .hero-content,
 .publications-view .hero-content,
-.travel-view .hero-content {
+.travel-view .hero-content,
+.teaching-view .hero-content {
   margin-top: 0;
 }
 
@@ -1628,5 +1630,43 @@ body:not(.travel-view) .travel-band,
   .about-photo {
     width: min(360px, 100%);
     margin: 1.5rem auto 0;
+  }
+}
+
+body:not(.teaching-view) .teaching-band,
+.teaching-view .about-band,
+.teaching-view .education-band,
+.teaching-view .work-section,
+.teaching-view .cv-band,
+.teaching-view .pub-band,
+.teaching-view .hero-role,
+.teaching-view .round-link {
+  display: none;
+}
+
+.teaching-band {
+  background: #f7f6f1;
+}
+
+.site-nav {
+  overflow-y: auto;
+}
+
+.site-nav a {
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .teaching-view #hero-title {
+    font-size: 10vw;
+    text-align: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .teaching-view #hero-title {
+    max-width: 90vw;
+    white-space: normal;
+    line-height: 1.2;
   }
 }
