@@ -1679,6 +1679,10 @@ body:not(.teaching-view) .teaching-band,
   background: #e8eef8;
 }
 
+.project8-band {
+  background: #f8f1e4;
+}
+
 .echo-figure {
   padding: 0;
   background: none;

@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.6/css/academicons.min.css">
-  <link rel="stylesheet" href="style.css?v=30">
-  <script src="script.js?v=16" defer></script>
+  <link rel="stylesheet" href="style.css?v=31">
+  <script src="script.js?v=17" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
@@ -162,9 +162,19 @@
           <p class="body-copy">The <a class="inline-link" href="https://www.pacific-neutrino.org/p-one" target="_blank" rel="noreferrer">Pacific Ocean Neutrino Experiment (P-ONE)</a> is a proposed multi-cubic-kilometre neutrino telescope off the coast of Canada. In 2021, as a MITACS Globalink research intern at the University of Alberta, working with Prof. Juan Pablo Yanez and Dr. Thomas McElroy, I studied how to tell the elongated tracks left by muon neutrinos apart from the compact particle showers, or cascades, typical of electron and tau neutrinos.</p>
           <p class="body-copy">I designed and benchmarked a maximum-likelihood cascade fitter using simulated events. It first estimates the interaction vertex from the charge-weighted positions of the optical modules, and then accounts for the fact that Cherenkov light from a cascade is not emitted equally in all directions. Including this anisotropy described the data better than an isotropic model and helped to constrain the neutrino’s direction. I also proposed a discriminator that compares the likelihoods from the track and cascade fitters. The two event types still overlapped at this stage, leaving a clear direction for further work.</p>
           <figure class="echo-figure narrow-figure">
-            <a href="cascade_classifier.png" target="_blank" rel="noreferrer"><img src="cascade_classifier.png" width="948" height="708" alt="Histograms of negative log-likelihood for cascade events, with values lower for the anisotropic model than for isotropic emission" loading="lazy"></a>
+            <a href="cascade_classifier.png" target="_blank" rel="noreferrer"><img src="cascade_classifier.png" width="1451" height="1084" alt="Histograms of negative log-likelihood for cascade events, with values lower for the anisotropic model than for isotropic emission" loading="lazy"></a>
             <figcaption>Fig: Normalised negative log-likelihood for simulated cascade events, comparing the anisotropic model (k = 1.5, red) with isotropic emission (k = 0, green). The shift towards lower values, marked by the dashed lines at 13.30 and 19.21, shows that including anisotropy describes the data better.</figcaption>
           </figure>
+        </div>
+      </div>
+      </div>
+      <div class="project8-band">
+      <div class="section-shell intro" id="project8">
+        <h2 class="long-title">Track reconstruction in Project-8 spectrograms</h2>
+        <div class="intro-copy">
+          <p class="body-copy"><a class="inline-link" href="https://www.project8.org/" target="_blank" rel="noreferrer">Project 8</a> aims to measure the neutrino mass using the cyclotron radiation emitted by electrons from tritium beta decay. In the recorded signal, each electron shows up as a track in a frequency–time spectrogram, which jumps whenever the electron scatters off a gas atom. In 2020, as a PRISMA+ summer intern at JGU Mainz, supervised by Prof. Sebastian Böser and Florian Thomas, I worked on finding and reconstructing these tracks.</p>
+          <p class="body-copy">I developed a Local Hough Transformation, which slides a small window across the spectrogram and looks for bright pixels lining up through its centre. I optimised its parameters on simple simulated spectrograms, and improved the slope estimate by weighting a line of best fit with the pixel intensities.</p>
+          <p class="body-copy">To test it under more realistic conditions, I used two Project 8 tools. LOCUST is the official simulation framework: it models the experimental setup and produces spectrograms in which the true tracks are known. <a class="inline-link" href="https://github.com/project8/katydid" target="_blank" rel="noreferrer">KATYDID</a> is the official analysis software, which detects and analyses tracks. Comparing both methods on LOCUST data showed that KATYDID performs considerably better, in detection and in runtime, particularly for short and faint tracks.</p>
         </div>
       </div>
       </div>
