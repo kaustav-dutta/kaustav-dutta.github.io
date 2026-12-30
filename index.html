@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.6/css/academicons.min.css">
-  <link rel="stylesheet" href="style.css?v=22">
-  <script src="script.js?v=14" defer></script>
+  <link rel="stylesheet" href="style.css?v=23">
+  <script src="script.js?v=15" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
@@ -124,6 +124,15 @@
         <div class="intro-copy">
           <p class="body-copy">The IceCube Upgrade adds seven new strings of densely spaced photosensors, which will sharpen studies of neutrino oscillations and the neutrino mass ordering. These rely on knowing the zenith angle of each incoming neutrino, since it sets how far the neutrino has travelled through the Earth. I investigate what limits this measurement for low-energy cascades, using simulations of neutral-current events and a likelihood reconstruction based on photon directions, arrival times and the number of photons in each module.</p>
           <p class="body-copy">Scattering of light in the ice is the dominant limitation, followed by the sideways spread of the hadronic shower, while module resolution and noise have only a minor effect. In the study, removing scattering improves the zenith resolution by around 50%, and removing the shower spread by around 30%. A simplified simulation also suggests that perfectly modelling the light seen by each module could bring a gain of about 20%. Read more in my <a class="inline-link" href="https://iopscience.iop.org/article/10.1088/1748-0221/20/06/P06022" target="_blank" rel="noreferrer">JINST paper</a>.</p>
+        </div>
+      </div>
+      </div>
+      <div class="ice-band">
+      <div class="section-shell intro" id="ice-systematics">
+        <h2 class="long-title">Impact of ice systematics on directional reconstruction</h2>
+        <div class="intro-copy">
+          <p class="body-copy">Each optical module is frozen into a borehole drilled with hot water, and the refrozen “hole ice” around it scatters and absorbs light differently from the glacial ice. At TeV–PeV energies, where photons are plentiful, such systematic uncertainties increasingly limit how well we can point back to a neutrino’s source. The IceCube Upgrade will calibrate hole ice far more precisely, so I studied what that gains us, simulating stronger and weaker hole-ice scenarios for three event samples: high-energy starting events, DNN cascades and starting tracks.</p>
+          <p class="body-copy">A weaker hole-ice assumption has little effect, while a stronger one can noticeably degrade cascade reconstruction and bias its direction by up to about 3°. Muon tracks are barely affected. For emission from the Galactic plane with 10 years of data, better modelling could improve sensitivity by about 15% for starting events and 10% for DNN cascades, a modest gain that would apply to the whole dataset. Read more in my <a class="inline-link" href="https://pos.sissa.it/501/1029" target="_blank" rel="noreferrer">ICRC 2025 proceeding</a>.</p>
         </div>
       </div>
       </div>

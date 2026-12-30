@@ -32,7 +32,7 @@ document.addEventListener("keydown", (event) => {
 
 const heroTitle = document.querySelector("#hero-title");
 const homeTitle = heroTitle.textContent;
-const researchHashes = ["#research", "#instrumentation"];
+const researchHashes = ["#research", "#instrumentation", "#ice-systematics"];
 
 const jumpTo = (top) => window.scrollTo({ top, behavior: "instant" });
 

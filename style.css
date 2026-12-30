@@ -1670,3 +1670,7 @@ body:not(.teaching-view) .teaching-band,
     line-height: 1.2;
   }
 }
+
+.ice-band {
+  background: #ece7f3;
+}
