@@ -46,10 +46,12 @@ const showView = () => {
   }
   const isResearch = researchHashes.includes(hash);
   const isEducation = hash === "#education";
+  const isCv = hash === "#cv";
   document.body.classList.toggle("research-view", isResearch);
+  document.body.classList.toggle("cv-view", isCv);
   document.body.classList.toggle("education-view", isEducation);
-  document.body.classList.toggle("home-view", !isResearch && !isEducation);
-  heroTitle.textContent = isResearch ? "Research" : isEducation ? "Education" : homeTitle;
+  document.body.classList.toggle("home-view", !isResearch && !isEducation && !isCv);
+  heroTitle.textContent = isResearch ? "Research" : isEducation ? "Education" : isCv ? "CV" : homeTitle;
   requestAnimationFrame(() => {
     const target = ["#about", "#outreach"].includes(hash) ? document.querySelector(hash) : null;
     jumpTo(target ? target.getBoundingClientRect().top + window.scrollY : 0);
@@ -63,3 +65,31 @@ showView();
 document.querySelector(".to-top").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
+
+const cvPage = document.querySelector(".cv-page");
+const cvCount = document.querySelector(".cv-count");
+const cvButtons = document.querySelectorAll(".cv-button");
+const cvTotal = 3;
+let cvNumber = 1;
+
+const showCvPage = (number) => {
+  cvNumber = Math.min(Math.max(number, 1), cvTotal);
+  cvPage.src = `cv-page-${cvNumber}.png`;
+  cvPage.alt = `Curriculum vitae of Kaustav Dutta, page ${cvNumber}`;
+  cvCount.textContent = `Page ${cvNumber} of ${cvTotal}`;
+  cvButtons.forEach((button) => {
+    button.disabled = Number(button.dataset.step) < 0 ? cvNumber === 1 : cvNumber === cvTotal;
+  });
+};
+
+cvButtons.forEach((button) => {
+  button.addEventListener("click", () => showCvPage(cvNumber + Number(button.dataset.step)));
+});
+
+document.addEventListener("keydown", (event) => {
+  if (!document.body.classList.contains("cv-view")) return;
+  if (event.key === "ArrowLeft") showCvPage(cvNumber - 1);
+  if (event.key === "ArrowRight") showCvPage(cvNumber + 1);
+});
+
+showCvPage(1);

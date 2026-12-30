@@ -1213,14 +1213,16 @@ a {
 }
 
 .research-view .hero,
-.education-view .hero {
+.education-view .hero,
+.cv-view .hero {
   height: 45svh;
   min-height: 340px;
   max-height: 520px;
 }
 
 .research-view .hero-content,
-.education-view .hero-content {
+.education-view .hero-content,
+.cv-view .hero-content {
   margin-top: 0;
 }
 
@@ -1404,4 +1406,61 @@ a {
   font: 500 1.1rem var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.home-view .cv-band,
+.research-view .cv-band,
+.education-view .cv-band,
+.cv-view .about-band,
+.cv-view .education-band,
+.cv-view .work-section,
+.cv-view .hero-role,
+.cv-view .round-link {
+  display: none;
+}
+
+.cv-band {
+  background: #f7f6f1;
+}
+
+.cv-viewer {
+  padding: 3rem 0 4rem;
+  text-align: center;
+}
+
+.cv-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--mono);
+}
+
+.cv-button {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cv-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.cv-page {
+  display: block;
+  width: min(900px, 100%);
+  height: auto;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+}
+
+.cv-download {
+  margin-top: 1.5rem;
 }
