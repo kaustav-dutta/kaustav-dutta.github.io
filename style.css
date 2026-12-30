@@ -1680,7 +1680,7 @@ body:not(.teaching-view) .teaching-band,
   background: none;
 }
 
-.echo-figure a {
+.echo-figure > a {
   display: block;
   padding: 0.5rem;
   background: #fff;
