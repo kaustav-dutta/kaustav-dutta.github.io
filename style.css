@@ -1675,6 +1675,10 @@ body:not(.teaching-view) .teaching-band,
   background: #ece7f3;
 }
 
+.pone-band {
+  background: #e8eef8;
+}
+
 .echo-figure {
   padding: 0;
   background: none;

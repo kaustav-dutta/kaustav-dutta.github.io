@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.6/css/academicons.min.css">
-  <link rel="stylesheet" href="style.css?v=28">
-  <script src="script.js?v=15" defer></script>
+  <link rel="stylesheet" href="style.css?v=29">
+  <script src="script.js?v=16" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
@@ -152,6 +152,15 @@
             <a href="hole_ice_study.png" target="_blank" rel="noreferrer"><img src="hole_ice_study.png" width="2474" height="814" alt="Median zenith reconstruction bias against true zenith angle for the HESE, DNN and ESTES selections under stronger, weaker and nominal hole ice" loading="lazy"></a>
             <figcaption>Fig: Comparison of median reconstruction biases across the <a class="inline-link" href="https://arxiv.org/abs/1311.5238" target="_blank" rel="noreferrer">HESE</a>, <a class="inline-link" href="https://arxiv.org/abs/2307.04427" target="_blank" rel="noreferrer">DNN</a>, and <a class="inline-link" href="https://arxiv.org/abs/2402.18026" target="_blank" rel="noreferrer">ESTES</a> selections. The shaded regions indicate zenith angles where geometric constraints in the reconstruction introduce bias.</figcaption>
           </figure>
+        </div>
+      </div>
+      </div>
+      <div class="pone-band">
+      <div class="section-shell intro" id="pone">
+        <h2 class="long-title">Cascade reconstruction in P-ONE</h2>
+        <div class="intro-copy">
+          <p class="body-copy">The <a class="inline-link" href="https://www.pacific-neutrino.org/p-one" target="_blank" rel="noreferrer">Pacific Ocean Neutrino Experiment (P-ONE)</a> is a proposed multi-cubic-kilometre neutrino telescope off the coast of Canada. In 2021, as a MITACS Globalink research intern at the University of Alberta, working with Prof. Juan Pablo Yanez and Dr. Thomas McElroy, I studied how to tell the elongated tracks left by muon neutrinos apart from the compact particle showers, or cascades, typical of electron and tau neutrinos.</p>
+          <p class="body-copy">I designed and benchmarked a maximum-likelihood cascade fitter using simulated events. It first estimates the interaction vertex from the charge-weighted positions of the optical modules, and then accounts for the fact that Cherenkov light from a cascade is not emitted equally in all directions. Including this anisotropy described the data better than an isotropic model and helped to constrain the neutrino’s direction. I also proposed a discriminator that compares the likelihoods from the track and cascade fitters. The two event types still overlapped at this stage, leaving a clear direction for further work.</p>
         </div>
       </div>
       </div>
