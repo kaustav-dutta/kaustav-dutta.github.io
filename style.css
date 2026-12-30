@@ -1204,22 +1204,30 @@ a {
 }
 
 .home-view .work-section,
-.research-view .about-band {
+.home-view .education-band,
+.research-view .about-band,
+.research-view .education-band,
+.education-view .about-band,
+.education-view .work-section {
   display: none;
 }
 
-.research-view .hero {
+.research-view .hero,
+.education-view .hero {
   height: 45svh;
   min-height: 340px;
   max-height: 520px;
 }
 
-.research-view .hero-content {
+.research-view .hero-content,
+.education-view .hero-content {
   margin-top: 0;
 }
 
 .research-view .hero-role,
-.research-view .round-link {
+.research-view .round-link,
+.education-view .hero-role,
+.education-view .round-link {
   display: none;
 }
 
@@ -1370,4 +1378,22 @@ a {
   .edu-table td:nth-child(2) {
     width: auto;
   }
+}
+
+.education-band {
+  background: #f7f6f1;
+}
+
+.education-view #education {
+  grid-template-columns: 1fr;
+  padding-top: 5rem;
+}
+
+.education-view #education h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

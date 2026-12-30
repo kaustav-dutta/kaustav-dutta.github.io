@@ -40,11 +40,13 @@ const showView = () => {
   const { hash } = window.location;
   if (hash === "#main") return;
   const isResearch = researchHashes.includes(hash);
+  const isEducation = hash === "#education";
   document.body.classList.toggle("research-view", isResearch);
-  document.body.classList.toggle("home-view", !isResearch);
-  heroTitle.textContent = isResearch ? "Research" : homeTitle;
+  document.body.classList.toggle("education-view", isEducation);
+  document.body.classList.toggle("home-view", !isResearch && !isEducation);
+  heroTitle.textContent = isResearch ? "Research" : isEducation ? "Education" : homeTitle;
   requestAnimationFrame(() => {
-    const target = ["#about", "#outreach", "#education"].includes(hash) ? document.querySelector(hash) : null;
+    const target = ["#about", "#outreach"].includes(hash) ? document.querySelector(hash) : null;
     jumpTo(target ? target.getBoundingClientRect().top + window.scrollY : 0);
   });
 };
