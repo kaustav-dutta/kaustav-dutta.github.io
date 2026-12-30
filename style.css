@@ -1592,3 +1592,15 @@ body:not(.travel-view) .travel-band,
     font-size: 11vw;
   }
 }
+
+.about-band {
+  background: #f8f1e4;
+}
+
+.about-band.outreach-band {
+  background: #e8eef8;
+}
+
+.outreach-band .intro {
+  padding-top: 5rem;
+}
