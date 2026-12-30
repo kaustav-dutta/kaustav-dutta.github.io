@@ -99,3 +99,15 @@ const setUpViewer = (viewer, viewClass, prefix, total, label) => {
 
 setUpViewer(document.querySelector("#cv"), "cv-view", "cv-page", 3, "Curriculum vitae of Kaustav Dutta");
 setUpViewer(document.querySelector("#publications"), "publications-view", "pub-page", 5, "List of publications and talks by Kaustav Dutta");
+
+const traffic = document.querySelector(".page-traffic");
+
+if (window.location.hostname === "kaustav-dutta.github.io") {
+  fetch("https://abacus.jasoncameron.dev/hit/kaustav-dutta.github.io/page-traffic")
+    .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+    .then(({ value }) => {
+      traffic.querySelector("span").textContent = value.toLocaleString("en-US");
+      traffic.hidden = false;
+    })
+    .catch(() => {});
+}

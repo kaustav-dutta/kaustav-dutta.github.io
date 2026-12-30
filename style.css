@@ -1505,3 +1505,31 @@ a {
     padding: 0.5rem 0.7rem;
   }
 }
+
+.page-traffic {
+  position: absolute;
+  z-index: 11;
+  top: 30px;
+  right: 6.5vw;
+  margin: 0;
+  color: #fff;
+  font: 500 1rem var(--mono);
+  letter-spacing: 0.08em;
+}
+
+body:not(.home-view) .page-traffic {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .page-traffic {
+    font-size: 0.7rem;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-view #hero-title {
+    font-size: 12vw;
+  }
+}
