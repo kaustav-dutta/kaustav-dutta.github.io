@@ -1675,10 +1675,20 @@ body:not(.teaching-view) .teaching-band,
   background: #ece7f3;
 }
 
+.echo-figure {
+  padding: 0;
+  background: none;
+}
+
+.echo-figure a {
+  display: block;
+  padding: 0.5rem;
+  background: #fff;
+}
+
 .echo-figure figcaption {
-  margin-top: 0.6rem;
-  padding: 0 0.4rem 0.3rem;
-  color: #333;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  margin-top: 0.8rem;
+  color: #000;
+  font-size: 1.05rem;
+  line-height: 1.6;
 }
