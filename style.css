@@ -1250,7 +1250,7 @@ a {
 }
 
 .contact-inner .contact-note {
-  margin: 1.6rem 0 2.6rem;
+  margin: 0 0 2.6rem;
   color: var(--white);
   font-size: clamp(1.5rem, 3vw, 2.4rem);
   line-height: 1.35;
