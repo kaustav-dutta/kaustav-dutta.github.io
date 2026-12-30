@@ -1674,3 +1674,11 @@ body:not(.teaching-view) .teaching-band,
 .ice-band {
   background: #ece7f3;
 }
+
+.echo-figure figcaption {
+  margin-top: 0.6rem;
+  padding: 0 0.4rem 0.3rem;
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
