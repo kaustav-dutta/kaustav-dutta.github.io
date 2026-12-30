@@ -1604,3 +1604,29 @@ body:not(.travel-view) .travel-band,
 .outreach-band .intro {
   padding-top: 5rem;
 }
+
+.about-side {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+}
+
+.about-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 760px) {
+  .about-side {
+    position: static;
+  }
+
+  .about-photo {
+    width: min(360px, 100%);
+    margin: 1.5rem auto 0;
+  }
+}
