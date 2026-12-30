@@ -101,13 +101,41 @@ setUpViewer(document.querySelector("#cv"), "cv-view", "cv-page", 3, "Curriculum 
 setUpViewer(document.querySelector("#publications"), "publications-view", "pub-page", 5, "List of publications and talks by Kaustav Dutta");
 
 const traffic = document.querySelector(".page-traffic");
+const trafficApi = "https://abacus.jasoncameron.dev";
+const trafficSpace = "kaustav-dutta.github.io";
+
+const dayKey = (date) => `day-${date.toISOString().slice(0, 10)}`;
+
+const weekKey = (date) => {
+  const thursday = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+  thursday.setUTCDate(thursday.getUTCDate() + 4 - (thursday.getUTCDay() || 7));
+  const year = thursday.getUTCFullYear();
+  const week = Math.ceil(((thursday - Date.UTC(year, 0, 1)) / 86400000 + 1) / 7);
+  return `week-${year}-${String(week).padStart(2, "0")}`;
+};
+
+const readCount = async (action, key) => {
+  const response = await fetch(`${trafficApi}/${action}/${trafficSpace}/${key}`);
+  if (action === "get" && response.status === 404) return 0;
+  if (!response.ok) throw new Error(response.status);
+  return (await response.json()).value;
+};
+
+const showTraffic = async () => {
+  const now = new Date();
+  const counts = {
+    today: readCount("hit", dayKey(now)),
+    yesterday: readCount("get", dayKey(new Date(now.getTime() - 86400000))),
+    week: readCount("hit", weekKey(now)),
+    year: readCount("hit", `year-${now.getUTCFullYear()}`),
+  };
+  const values = await Promise.all(Object.values(counts));
+  Object.keys(counts).forEach((period, index) => {
+    traffic.querySelector(`[data-period="${period}"]`).textContent = values[index].toLocaleString("en-US");
+  });
+  traffic.hidden = false;
+};
 
 if (window.location.hostname === "kaustav-dutta.github.io") {
-  fetch("https://abacus.jasoncameron.dev/hit/kaustav-dutta.github.io/page-traffic")
-    .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
-    .then(({ value }) => {
-      traffic.querySelector("span").textContent = value.toLocaleString("en-US");
-      traffic.hidden = false;
-    })
-    .catch(() => {});
+  showTraffic().catch(() => {});
 }

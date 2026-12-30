@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.6/css/academicons.min.css">
-  <link rel="stylesheet" href="style.css?v=17">
-  <script src="script.js?v=11" defer></script>
+  <link rel="stylesheet" href="style.css?v=18">
+  <script src="script.js?v=12" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
@@ -38,7 +38,15 @@
         <div class="hero-coordinate">−89° 59′ 51″ s &nbsp;·&nbsp; 0° 00′ 00″ e</div>
       </div>
 
-      <p class="page-traffic" hidden>Page traffic: <span></span></p>
+      <aside class="page-traffic" aria-label="Page traffic" hidden>
+        <p>Page traffic</p>
+        <dl>
+          <div><dt>Today:</dt><dd data-period="today">0</dd></div>
+          <div><dt>Yesterday:</dt><dd data-period="yesterday">0</dd></div>
+          <div><dt>This week:</dt><dd data-period="week">0</dd></div>
+          <div><dt>This year:</dt><dd data-period="year">0</dd></div>
+        </dl>
+      </aside>
 
       <div class="hero-content">
         <h1 id="hero-title">Kaustav Dutta</h1>
@@ -84,10 +92,10 @@
           <tr><th scope="col">Institute / University / School</th><th scope="col">Location</th><th scope="col">Comments</th></tr>
         </thead>
         <tbody>
-          <tr><td data-label="Institute">Johannes Gutenberg University Mainz</td><td data-label="Location">Mainz, Germany</td><td data-label="Comments">PhD in Physics, 2023 – present<br>Mainz Physics Academy (MPA) Fellowship</td></tr>
-          <tr><td data-label="Institute">Johannes Gutenberg University Mainz</td><td data-label="Location">Mainz, Germany</td><td data-label="Comments">Master’s in Physics, 2021 – 2023<br>PRISMA+ Excellence Track Fellow<br>Overall GPA 1.3, Excellence Track GPA 1.1 (German scale, 1.0 is best)</td></tr>
-          <tr><td data-label="Institute">Birla Institute of Technology and Science (BITS) Pilani</td><td data-label="Location">Pilani, India</td><td data-label="Comments">Integrated BS–MS in Physics, 2017 – 2021<br>Department rank 1, graduated at the top of the class<br>Major GPA 9.18/10, overall GPA 8.86/10</td></tr>
-          <tr><td data-label="Institute">Loyola High School</td><td data-label="Location">Jamshedpur, India</td><td data-label="Comments">Junior, Middle and High School, and Plus Two (11th and 12th grades)<br>ICSE 94.5%, ISC 93%<br>Director of the Astronomy Club</td></tr>
+          <tr><td data-label="Institute"><a class="inline-link" href="https://www.uni-mainz.de/eng/" target="_blank" rel="noreferrer">Johannes Gutenberg University Mainz</a></td><td data-label="Location">Mainz, Germany</td><td data-label="Comments">PhD in Physics, 2023 – present<br>Mainz Physics Academy (MPA) Fellowship</td></tr>
+          <tr><td data-label="Institute"><a class="inline-link" href="https://www.uni-mainz.de/eng/" target="_blank" rel="noreferrer">Johannes Gutenberg University Mainz</a></td><td data-label="Location">Mainz, Germany</td><td data-label="Comments">Master’s in Physics, 2021 – 2023<br>PRISMA+ Excellence Track Fellow<br>Overall GPA 1.3, Excellence Track GPA 1.1 (German scale, 1.0 is best)</td></tr>
+          <tr><td data-label="Institute"><a class="inline-link" href="https://www.bits-pilani.ac.in" target="_blank" rel="noreferrer">Birla Institute of Technology and Science (BITS) Pilani</a></td><td data-label="Location">Pilani, India</td><td data-label="Comments">Integrated BS–MS in Physics, 2017 – 2021<br>Department rank 1, graduated at the top of the class<br>Major GPA 9.18/10, overall GPA 8.86/10</td></tr>
+          <tr><td data-label="Institute"><a class="inline-link" href="https://loyolajsr.com/" target="_blank" rel="noreferrer">Loyola High School</a></td><td data-label="Location">Jamshedpur, India</td><td data-label="Comments">Junior, Middle and High School, and Plus Two (11th and 12th grades)<br>ICSE 94.5%, ISC 93%<br>Director of the Astronomy Club</td></tr>
         </tbody>
       </table>
     </section>

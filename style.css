@@ -1509,12 +1509,40 @@ a {
 .page-traffic {
   position: absolute;
   z-index: 11;
-  top: 30px;
+  top: 24px;
   right: 6.5vw;
-  margin: 0;
+  min-width: 11rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(10, 18, 26, 0.55);
   color: #fff;
-  font: 500 1rem var(--mono);
+  font: 500 0.85rem var(--mono);
+}
+
+.page-traffic[hidden] {
+  display: none;
+}
+
+.page-traffic p {
+  margin: 0 0 0.4rem;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-traffic dl {
+  margin: 0;
+}
+
+.page-traffic dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  line-height: 1.6;
+}
+
+.page-traffic dd {
+  margin: 0;
 }
 
 body:not(.home-view) .page-traffic {
@@ -1523,8 +1551,10 @@ body:not(.home-view) .page-traffic {
 
 @media (max-width: 760px) {
   .page-traffic {
+    top: 16px;
+    min-width: 9rem;
+    padding: 0.5rem 0.7rem;
     font-size: 0.7rem;
-    letter-spacing: 0;
   }
 }
 
