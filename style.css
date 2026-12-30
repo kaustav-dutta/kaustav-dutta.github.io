@@ -1214,7 +1214,8 @@ a {
 
 .research-view .hero,
 .education-view .hero,
-.cv-view .hero {
+.cv-view .hero,
+.publications-view .hero {
   height: 45svh;
   min-height: 340px;
   max-height: 520px;
@@ -1222,7 +1223,8 @@ a {
 
 .research-view .hero-content,
 .education-view .hero-content,
-.cv-view .hero-content {
+.cv-view .hero-content,
+.publications-view .hero-content {
   margin-top: 0;
 }
 
@@ -1463,4 +1465,43 @@ a {
 
 .cv-download {
   margin-top: 1.5rem;
+}
+
+.home-view .pub-band,
+.research-view .pub-band,
+.education-view .pub-band,
+.cv-view .pub-band,
+.publications-view .about-band,
+.publications-view .education-band,
+.publications-view .work-section,
+.publications-view .cv-band,
+.publications-view .hero-role,
+.publications-view .round-link {
+  display: none;
+}
+
+.pub-band {
+  background: #f7f6f1;
+}
+
+@media (max-width: 760px) {
+  .publications-view #hero-title {
+    font-size: 11vw;
+  }
+}
+
+.cv-button,
+.cv-count {
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .cv-controls {
+    gap: 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .cv-button {
+    padding: 0.5rem 0.7rem;
+  }
 }

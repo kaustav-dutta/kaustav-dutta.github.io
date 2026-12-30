@@ -49,9 +49,11 @@ const showView = () => {
   const isCv = hash === "#cv";
   document.body.classList.toggle("research-view", isResearch);
   document.body.classList.toggle("cv-view", isCv);
+  const isPublications = hash === "#publications";
+  document.body.classList.toggle("publications-view", isPublications);
   document.body.classList.toggle("education-view", isEducation);
-  document.body.classList.toggle("home-view", !isResearch && !isEducation && !isCv);
-  heroTitle.textContent = isResearch ? "Research" : isEducation ? "Education" : isCv ? "CV" : homeTitle;
+  document.body.classList.toggle("home-view", !isResearch && !isEducation && !isCv && !isPublications);
+  heroTitle.textContent = isResearch ? "Research" : isEducation ? "Education" : isCv ? "CV" : isPublications ? "Publications" : homeTitle;
   requestAnimationFrame(() => {
     const target = ["#about", "#outreach"].includes(hash) ? document.querySelector(hash) : null;
     jumpTo(target ? target.getBoundingClientRect().top + window.scrollY : 0);
@@ -66,30 +68,34 @@ document.querySelector(".to-top").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-const cvPage = document.querySelector(".cv-page");
-const cvCount = document.querySelector(".cv-count");
-const cvButtons = document.querySelectorAll(".cv-button");
-const cvTotal = 3;
-let cvNumber = 1;
+const setUpViewer = (viewer, viewClass, prefix, total, label) => {
+  const page = viewer.querySelector(".cv-page");
+  const count = viewer.querySelector(".cv-count");
+  const buttons = viewer.querySelectorAll(".cv-button");
+  let current = 1;
 
-const showCvPage = (number) => {
-  cvNumber = Math.min(Math.max(number, 1), cvTotal);
-  cvPage.src = `cv-page-${cvNumber}.png`;
-  cvPage.alt = `Curriculum vitae of Kaustav Dutta, page ${cvNumber}`;
-  cvCount.textContent = `Page ${cvNumber} of ${cvTotal}`;
-  cvButtons.forEach((button) => {
-    button.disabled = Number(button.dataset.step) < 0 ? cvNumber === 1 : cvNumber === cvTotal;
+  const show = (number) => {
+    current = Math.min(Math.max(number, 1), total);
+    page.src = `${prefix}-${current}.png`;
+    page.alt = `${label}, page ${current}`;
+    count.textContent = `Page ${current} of ${total}`;
+    buttons.forEach((button) => {
+      button.disabled = Number(button.dataset.step) < 0 ? current === 1 : current === total;
+    });
+  };
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => show(current + Number(button.dataset.step)));
   });
+
+  document.addEventListener("keydown", (event) => {
+    if (!document.body.classList.contains(viewClass)) return;
+    if (event.key === "ArrowLeft") show(current - 1);
+    if (event.key === "ArrowRight") show(current + 1);
+  });
+
+  show(1);
 };
 
-cvButtons.forEach((button) => {
-  button.addEventListener("click", () => showCvPage(cvNumber + Number(button.dataset.step)));
-});
-
-document.addEventListener("keydown", (event) => {
-  if (!document.body.classList.contains("cv-view")) return;
-  if (event.key === "ArrowLeft") showCvPage(cvNumber - 1);
-  if (event.key === "ArrowRight") showCvPage(cvNumber + 1);
-});
-
-showCvPage(1);
+setUpViewer(document.querySelector("#cv"), "cv-view", "cv-page", 3, "Curriculum vitae of Kaustav Dutta");
+setUpViewer(document.querySelector("#publications"), "publications-view", "pub-page", 5, "List of publications and talks by Kaustav Dutta");
