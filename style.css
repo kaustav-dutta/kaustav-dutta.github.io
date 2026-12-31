@@ -1755,3 +1755,78 @@ body:not(.teaching-view) .teaching-band,
   font-weight: 500;
   text-align: left;
 }
+
+.trips[hidden],
+.album[hidden],
+.album-button[hidden] {
+  display: none;
+}
+
+.trip-grid,
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 2rem;
+}
+
+.album-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+}
+
+.trip-card {
+  display: block;
+  color: #000;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.trip-card img,
+.album-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.trip-card span {
+  display: block;
+  margin-top: 0.8rem;
+}
+
+.trip-credit {
+  margin-top: 2rem;
+  color: #526268;
+  font-size: 0.85rem;
+}
+
+.album-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.album-button {
+  padding: 0.6rem 1.4rem;
+  border: 1px solid #000;
+  border-radius: 999px;
+  background: transparent;
+  color: #000;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.album-grid figure {
+  margin: 0;
+}
+
+.photo-save {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: #1a5fd0;
+  font-size: 1rem;
+}

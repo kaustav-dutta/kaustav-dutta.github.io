@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.6/css/academicons.min.css">
-  <link rel="stylesheet" href="style.css?v=35">
-  <script src="script.js?v=18" defer></script>
+  <link rel="stylesheet" href="style.css?v=36">
+  <script src="script.js?v=19" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
@@ -210,7 +210,35 @@
     </div>
     <div class="travel-band">
       <section class="section-shell travel-posts" id="travel" aria-label="Travel blog">
-        <p class="body-copy">Stories and photos from the road are coming soon.</p>
+        <div class="trips">
+          <div class="trip-grid">
+          <a class="trip-card" href="#travel-antarctica">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Antarctica%20%28Unsplash%20nvBfwtaUBnI%29.jpg?width=1200" alt="Antarctic landscape">
+            <span>Antarctica</span>
+          </a>
+          <a class="trip-card" href="#travel-new-zealand">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Milford%20Sound%20New%20Zealand.%20%2816508409635%29.jpg?width=1200" alt="Milford Sound in New Zealand">
+            <span>New Zealand</span>
+          </a>
+          </div>
+          <p class="trip-credit">Cover photos: Wikimedia Commons (CC0).</p>
+        </div>
+        <div class="album" data-album="antarctica" data-title="Antarctica" hidden>
+          <div class="album-actions">
+            <a class="album-button" href="#travel">All trips</a>
+            <button class="album-button save-all" type="button" hidden>Save all photos</button>
+          </div>
+          <p class="album-status" role="status"></p>
+          <div class="album-grid"></div>
+        </div>
+        <div class="album" data-album="new-zealand" data-title="New Zealand" hidden>
+          <div class="album-actions">
+            <a class="album-button" href="#travel">All trips</a>
+            <button class="album-button save-all" type="button" hidden>Save all photos</button>
+          </div>
+          <p class="album-status" role="status"></p>
+          <div class="album-grid"></div>
+        </div>
       </section>
     </div>
     <div class="pub-band">

@@ -36,6 +36,52 @@ const researchHashes = ["#research", "#instrumentation", "#ice-systematics", "#p
 
 const jumpTo = (top) => window.scrollTo({ top, behavior: "instant" });
 
+const albumApi = "https://api.github.com/repos/kaustav-dutta/kaustav-dutta.github.io/contents/travel";
+
+const loadAlbum = async (album) => {
+  if (album.dataset.loaded) return;
+  album.dataset.loaded = "true";
+  const status = album.querySelector(".album-status");
+  status.textContent = "Loading photos…";
+  try {
+    const response = await fetch(`${albumApi}/${album.dataset.album}`);
+    if (!response.ok) throw new Error(response.status);
+    const photos = (await response.json()).filter((file) => /\.(jpe?g|png|gif|webp)$/i.test(file.name));
+    photos.forEach((file) => {
+      const source = `travel/${album.dataset.album}/${encodeURIComponent(file.name)}`;
+      const figure = document.createElement("figure");
+      const view = document.createElement("a");
+      const image = document.createElement("img");
+      const save = document.createElement("a");
+      view.href = source;
+      view.target = "_blank";
+      image.src = source;
+      image.alt = `${album.dataset.title} photo`;
+      image.loading = "lazy";
+      save.href = source;
+      save.download = file.name;
+      save.className = "photo-save";
+      save.textContent = "Save";
+      view.append(image);
+      figure.append(view, save);
+      album.querySelector(".album-grid").append(figure);
+    });
+    status.textContent = photos.length ? "" : "Photos coming soon.";
+    album.querySelector(".save-all").hidden = !photos.length;
+  } catch (error) {
+    delete album.dataset.loaded;
+    status.textContent = "The photos could not be loaded. Please try again later.";
+  }
+};
+
+document.querySelectorAll(".save-all").forEach((button) => {
+  button.addEventListener("click", () => {
+    button.closest(".album").querySelectorAll(".photo-save").forEach((link, index) => {
+      setTimeout(() => link.click(), index * 500);
+    });
+  });
+});
+
 const showView = () => {
   const { hash } = window.location;
   if (hash === "#main") return;
@@ -51,13 +97,19 @@ const showView = () => {
   document.body.classList.toggle("cv-view", isCv);
   const isPublications = hash === "#publications";
   document.body.classList.toggle("publications-view", isPublications);
-  const isTravel = hash === "#travel";
+  const album = [...document.querySelectorAll(".album")].find((item) => hash === `#travel-${item.dataset.album}`);
+  const isTravel = hash === "#travel" || Boolean(album);
+  document.querySelector(".trips").hidden = Boolean(album);
+  document.querySelectorAll(".album").forEach((item) => {
+    item.hidden = item !== album;
+  });
+  if (album) loadAlbum(album);
   document.body.classList.toggle("travel-view", isTravel);
   const isTeaching = hash === "#teaching";
   document.body.classList.toggle("teaching-view", isTeaching);
   document.body.classList.toggle("education-view", isEducation);
   document.body.classList.toggle("home-view", !isResearch && !isEducation && !isCv && !isPublications && !isTravel && !isTeaching);
-  heroTitle.textContent = isResearch ? "Research" : isEducation ? "Education" : isCv ? "CV" : isPublications ? "Publications" : isTravel ? "Travel blog" : isTeaching ? "Teaching & Mentoring" : homeTitle;
+  heroTitle.textContent = isResearch ? "Research" : isEducation ? "Education" : isCv ? "CV" : isPublications ? "Publications" : isTravel ? (album ? album.dataset.title : "Travel blog") : isTeaching ? "Teaching & Mentoring" : homeTitle;
   requestAnimationFrame(() => {
     const target = ["#about", "#outreach"].includes(hash) ? document.querySelector(hash) : null;
     jumpTo(target ? target.getBoundingClientRect().top + window.scrollY : 0);
