@@ -1825,6 +1825,12 @@ body:not(.teaching-view) .teaching-band,
   margin: 0;
 }
 
+.album-grid figcaption {
+  margin-top: 0.7rem;
+  color: #000;
+  font-size: 1.05rem;
+}
+
 .photo-save {
   display: inline-block;
   margin-top: 0.5rem;

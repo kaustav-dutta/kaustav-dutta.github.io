@@ -47,6 +47,9 @@ const loadAlbum = async (album) => {
     const response = await fetch(`${albumApi}/${album.dataset.album}`);
     if (!response.ok) throw new Error(response.status);
     const photos = (await response.json()).filter((file) => /\.(jpe?g|png|gif|webp)$/i.test(file.name));
+    const captions = await fetch(`travel/${album.dataset.album}/captions.json`, { cache: "no-cache" })
+      .then((result) => (result.ok ? result.json() : {}))
+      .catch(() => ({}));
     photos.forEach((file) => {
       const source = `travel/${album.dataset.album}/${encodeURIComponent(file.name)}`;
       const figure = document.createElement("figure");
@@ -63,7 +66,14 @@ const loadAlbum = async (album) => {
       save.className = "photo-save";
       save.textContent = "Save";
       view.append(image);
-      figure.append(view, save);
+      figure.append(view);
+      if (captions[file.name]) {
+        const caption = document.createElement("figcaption");
+        caption.textContent = captions[file.name];
+        image.alt = captions[file.name];
+        figure.append(caption);
+      }
+      figure.append(save);
       album.querySelector(".album-grid").append(figure);
     });
     status.textContent = photos.length ? "" : "Photos coming soon.";
