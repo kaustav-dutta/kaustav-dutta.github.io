@@ -1796,9 +1796,10 @@ body:not(.teaching-view) .teaching-band,
 }
 
 .trip-credit {
-  margin-top: 2rem;
+  display: inline-block;
+  margin-top: 0.3rem;
   color: #526268;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 .album-actions {
