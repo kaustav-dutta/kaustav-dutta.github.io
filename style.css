@@ -1837,3 +1837,7 @@ body:not(.teaching-view) .teaching-band,
   color: #1a5fd0;
   font-size: 1rem;
 }
+
+#publications figure {
+  margin-top: 3rem;
+}
