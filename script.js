@@ -119,7 +119,7 @@ const showView = () => {
   document.body.classList.toggle("teaching-view", isTeaching);
   document.body.classList.toggle("education-view", isEducation);
   document.body.classList.toggle("home-view", !isResearch && !isEducation && !isCv && !isPublications && !isTravel && !isTeaching);
-  heroTitle.textContent = isResearch ? "Research" : isEducation ? "Education" : isCv ? "CV" : isPublications ? "Publications" : isTravel ? (album ? album.dataset.title : "Travel blog") : isTeaching ? "Teaching & Mentoring" : homeTitle;
+  heroTitle.textContent = isResearch ? "Research" : isEducation ? "Education" : isCv ? "CV" : isPublications ? "Publications & Talks" : isTravel ? (album ? album.dataset.title : "Travel blog") : isTeaching ? "Teaching & Mentoring" : homeTitle;
   requestAnimationFrame(() => {
     const target = ["#about", "#outreach"].includes(hash) ? document.querySelector(hash) : null;
     jumpTo(target ? target.getBoundingClientRect().top + window.scrollY : 0);
