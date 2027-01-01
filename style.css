@@ -324,13 +324,15 @@ a {
 
 .round-link {
   display: flex;
-  width: 44px;
+  width: fit-content;
   height: 44px;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   margin: 2.8rem auto 0;
+  padding: 0 1.4rem;
   border: 1px solid rgba(255, 255, 255, 0.42);
-  border-radius: 50%;
+  border-radius: 999px;
   color: var(--accent);
   font-size: 1.15rem;
   transition: background 0.2s, transform 0.2s;
@@ -1510,11 +1512,31 @@ a {
   }
 }
 
-.page-traffic {
+.hero-corner {
   position: absolute;
   z-index: 11;
   top: 24px;
   right: 6.5vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.corner-link {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  background: rgba(10, 18, 26, 0.55);
+  color: var(--accent);
+  font: 500 0.85rem var(--mono);
+}
+
+.corner-link:hover {
+  background: rgba(154, 216, 203, 0.14);
+}
+
+.page-traffic {
   min-width: 11rem;
   padding: 0.7rem 0.9rem;
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -1549,20 +1571,28 @@ a {
   margin: 0;
 }
 
-body:not(.home-view) .page-traffic {
+body:not(.home-view) .hero-corner {
   display: none;
 }
 
 @media (max-width: 760px) {
-  .page-traffic {
+  .hero-corner {
     top: 16px;
+  }
+
+  .corner-link {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.7rem;
+  }
+
+  .page-traffic {
     min-width: 9rem;
     padding: 0.5rem 0.7rem;
     font-size: 0.7rem;
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 760px) {
   .home-view #hero-title {
     font-size: 12vw;
   }
