@@ -168,7 +168,6 @@ const setUpViewer = (viewer, viewClass, prefix, total, label) => {
 };
 
 setUpViewer(document.querySelector("#cv"), "cv-view", "cv-page", 3, "Curriculum vitae of Kaustav Dutta");
-setUpViewer(document.querySelector("#publications"), "publications-view", "pub-page", 5, "List of publications and talks by Kaustav Dutta");
 
 const traffic = document.querySelector(".page-traffic");
 const trafficApi = "https://abacus.jasoncameron.dev";
