@@ -130,6 +130,10 @@ window.addEventListener("hashchange", showView);
 window.addEventListener("load", showView);
 showView();
 
+document.querySelector(".gallery-link").addEventListener("click", () => {
+  document.querySelector("#publications figure").scrollIntoView({ behavior: "smooth" });
+});
+
 document.querySelector(".to-top").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
