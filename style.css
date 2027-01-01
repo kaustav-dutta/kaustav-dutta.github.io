@@ -1841,3 +1841,11 @@ body:not(.teaching-view) .teaching-band,
 #publications figure {
   margin-top: 3rem;
 }
+
+.rights {
+  width: 100%;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  text-align: center;
+  opacity: 0.75;
+}
