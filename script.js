@@ -138,37 +138,6 @@ document.querySelector(".to-top").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-const setUpViewer = (viewer, viewClass, prefix, total, label) => {
-  const page = viewer.querySelector(".cv-page");
-  const count = viewer.querySelector(".cv-count");
-  const buttons = viewer.querySelectorAll(".cv-button");
-  let current = 1;
-
-  const show = (number) => {
-    current = Math.min(Math.max(number, 1), total);
-    page.src = `${prefix}-${current}.png`;
-    page.alt = `${label}, page ${current}`;
-    count.textContent = `Page ${current} of ${total}`;
-    buttons.forEach((button) => {
-      button.disabled = Number(button.dataset.step) < 0 ? current === 1 : current === total;
-    });
-  };
-
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => show(current + Number(button.dataset.step)));
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (!document.body.classList.contains(viewClass)) return;
-    if (event.key === "ArrowLeft") show(current - 1);
-    if (event.key === "ArrowRight") show(current + 1);
-  });
-
-  show(1);
-};
-
-setUpViewer(document.querySelector("#cv"), "cv-view", "cv-page", 3, "Curriculum vitae of Kaustav Dutta");
-
 const traffic = document.querySelector(".page-traffic");
 const trafficApi = "https://abacus.jasoncameron.dev";
 const trafficSpace = "kaustav-dutta.github.io";

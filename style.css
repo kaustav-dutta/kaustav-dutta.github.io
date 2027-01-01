@@ -1981,3 +1981,33 @@ body:not(.teaching-view) .teaching-band,
 .talk-gallery {
   text-align: center;
 }
+
+.cv-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1rem;
+}
+
+.pub-list .cv-head h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.cv-entry {
+  margin-bottom: 1.8rem;
+}
+
+.cv-entry li {
+  margin-bottom: 0.2rem;
+}
+
+.cv-entry ul {
+  margin-bottom: 0.6rem;
+}
+
+.cv-text a.cv-button {
+  display: inline-block;
+  text-decoration: none;
+}
