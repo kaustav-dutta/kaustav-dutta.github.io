@@ -1838,8 +1838,71 @@ body:not(.teaching-view) .teaching-band,
   font-size: 1rem;
 }
 
-#publications figure {
+.talk-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
   margin-top: 3rem;
+}
+
+.talk-gallery a {
+  cursor: zoom-in;
+}
+
+.talk-gallery img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.talk-gallery figcaption {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .talk-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.lightbox {
+  max-width: 94vw;
+  max-height: 94vh;
+  padding: 3rem 1rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  text-align: center;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  margin: 0 auto;
+}
+
+.lightbox p {
+  max-width: 60ch;
+  margin: 0.8rem auto 0;
+  font-size: 0.95rem;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.8rem;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .rights {

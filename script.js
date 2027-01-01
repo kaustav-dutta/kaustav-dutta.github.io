@@ -209,3 +209,22 @@ const showTraffic = async () => {
 if (window.location.hostname === "kaustav-dutta.github.io") {
   showTraffic().catch(() => {});
 }
+
+const lightbox = document.querySelector(".lightbox");
+
+document.querySelectorAll(".talk-gallery a").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const image = lightbox.querySelector("img");
+    image.src = link.href;
+    image.alt = link.querySelector("img").alt;
+    lightbox.querySelector("p").textContent = link.parentElement.querySelector("figcaption").textContent.replace(/^Fig: /, "");
+    lightbox.showModal();
+  });
+});
+
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox || event.target.closest(".lightbox-close")) lightbox.close();
+});
+
+window.addEventListener("hashchange", () => lightbox.close());
