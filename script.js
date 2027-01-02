@@ -58,7 +58,8 @@ const loadAlbum = async (album) => {
       const save = document.createElement("a");
       view.href = source;
       view.target = "_blank";
-      image.src = source;
+      image.addEventListener("error", () => { image.src = source; }, { once: true });
+      image.src = `travel/${album.dataset.album}/small/${encodeURIComponent(file.name)}.jpg`;
       image.alt = `${album.dataset.title} photo`;
       image.loading = "lazy";
       save.href = source;
