@@ -76,7 +76,7 @@ const loadAlbum = async (album) => {
       figure.append(save);
       album.querySelector(".album-grid").append(figure);
     });
-    status.textContent = photos.length ? "" : "Photos coming soon.";
+    status.textContent = photos.length ? "" : "Photos will be uploaded soon.";
     album.querySelector(".save-all").hidden = !photos.length;
   } catch (error) {
     delete album.dataset.loaded;
