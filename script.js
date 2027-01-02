@@ -116,6 +116,10 @@ const showView = () => {
   });
   if (album) loadAlbum(album);
   document.body.classList.toggle("travel-view", isTravel);
+  const cover = album && document.querySelector(`.trip-card[href="#travel-${album.dataset.album}"] img`);
+  document.querySelector(".hero").style.backgroundImage = cover
+    ? `linear-gradient(rgba(23, 35, 45, 0.45), rgba(23, 35, 45, 0.45)), url("${cover.getAttribute("src").replace("width=960", "width=1920")}")`
+    : "";
   const isTeaching = hash === "#teaching";
   document.body.classList.toggle("teaching-view", isTeaching);
   document.body.classList.toggle("education-view", isEducation);
